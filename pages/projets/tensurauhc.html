@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>Portfolio Julien Boulanger - Wordle</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../../images/favicon.ico" type="image/x-icon">
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            background-color: #222;
+            color: #eee;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 20px 0;
+            width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 960px;
+            width: 90%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            margin: 0;
+            text-align: center;
+            font-size: 1em;
+        }
+
+        .social-icons img {
+            width: 30px;
+            height: 30px;
+            margin-left: 10px;
+            cursor: pointer;
+            vertical-align: middle;
+        }
+
+        .social-icons button {
+            vertical-align: middle;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+        }
+
+            nav ul li a {
+                color: #fff;
+                text-decoration: none;
+                margin-left: 20px;
+            }
+
+        .project-content {
+            max-width: 800px;
+            width: 90%;
+            margin: 40px 0;
+            background-color: #111;
+            border: 2px solid #000fff;
+            border-radius: 10px;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+            .project-content h2 {
+                color: #ff0000;
+                margin-top: 0;
+            }
+
+        .project-info {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+            background-color: #222;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+            .project-info li {
+                margin-bottom: 8px;
+            }
+
+            .project-info strong {
+                color: #000fff;
+            }
+
+        /* Conteneur multimédia (Image de couverture / Vidéo) */
+        .media-container {
+            width: 100%;
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            background-color: #000;
+        }
+
+        .cover-image-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .cover-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        /* Bouton Play superposé */
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background-color: rgba(0, 15, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+            /* Dessin du triangle de lecture en CSS */
+            .play-button::after {
+                content: "";
+                display: block;
+                width: 0;
+                height: 0;
+                border-top: 15px solid transparent;
+                border-bottom: 15px solid transparent;
+                border-left: 25px solid #fff;
+                margin-left: 4px; /* Centrage visuel du triangle */
+            }
+
+        /* Effet au survol du conteneur */
+        .media-container:hover .cover-image {
+            opacity: 0.85;
+            transform: scale(1.02);
+        }
+
+        .media-container:hover .play-button {
+            background-color: rgba(255, 0, 0, 0.9);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .project-video {
+            width: 100%;
+            height: auto;
+            display: none; /* Cachée par défaut, s'affiche au clic */
+            border-radius: 8px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #fff;
+            background-color: #000fff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.2s ease;
+        }
+
+            .back-link:hover {
+                background-color: #0000cc;
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Boulanger Julien</h1>
+            <div class="social-icons">
+                <img src="../../images/LinkedIn.png" alt="LinkedIn" onclick="window.open('https://www.linkedin.com/in/julien-boulanger/', '_blank');">
+                <img src="../../images/github.png" alt="GitHub" onclick="window.open('https://github.com/Boulanger-Julien', '_blank');">
+                <img src="../../images/linktree.png" alt="LinkTree" onclick="window.open('https://linktr.ee/JulienBoulanger?utm_source=linktree_admin_share', '_blank');">
+                <p id="monTexte" style="display: none;">julien.boulanger733@gmail.com</p>
+                <button onclick="copyText()" style="border: none; background: none;">
+                    <img src="../../images/Email.png" alt="Email">
+                </button>
+
+                <script>
+                    function copyText() {
+                    const texte = document.getElementById("monTexte").textContent;
+                    navigator.clipboard.writeText(texte).then(() => {
+                    alert("Email copié !");
+                    });
+                    }
+                </script>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../../index.html">Accueil</a></li>
+                    <li><a href="../competences.html">Compétences</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="project-content">
+        <h2>Wordle</h2>
+
+        <ul class="project-info">
+            <li><strong>Durée :</strong> 1 semaine</li>
+            <li><strong>Langue :</strong> C++</li>
+            <li><strong>Moteur :</strong> Console</li>
+            <li><strong>Projet :</strong> Gaming Campus</li>
+        </ul>
+
+        <!-- Média : Image de couverture avec bouton Play cliquable -->
+        <div class="media-container" id="mediaContainer" onclick="playVideo()">
+            <div class="cover-image-wrapper" id="coverWrapper">
+                <img src="../../images/wordle.png" alt="Aperçu du projet Wordle" class="cover-image" id="coverImage">
+                <div class="play-button"></div>
+            </div>
+            <video controls class="project-video" id="projectVideo">
+                <source src="../../Presentation/WordlePresentation.mp4" type="video/mp4">
+                Votre navigateur ne supporte pas la lecture de vidéos.
+            </video>
+        </div>
+
+        <h3>Description du projet</h3>
+        <p>Ce Wordle est un projet en solo réalisé lors de mes premières semaines au Gaming Campus. Il a duré 1 semaine et contient dans sa base de données une vingtaine de mots. Conçu pour tourner en mode console, il m'a permis d'appréhender les bases de la logique de programmation et de la manipulation de chaînes de caractères en C++.</p>
+
+        <a href="../projets.html" class="back-link">Retour aux projets</a>
+    </div>
+
+    <script>
+        function playVideo() {
+        const coverWrapper = document.getElementById('coverWrapper');
+        const projectVideo = document.getElementById('projectVideo');
+
+        // Masquer l'image de couverture et le bouton play, puis afficher la vidéo
+        coverWrapper.style.display = 'none';
+        projectVideo.style.display = 'block';
+
+        // Lancer la lecture automatiquement
+        projectVideo.play();
+        }
+    </script>
+</body>
+</html>
