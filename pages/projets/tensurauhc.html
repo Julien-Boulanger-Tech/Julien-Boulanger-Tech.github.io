@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Portfolio Julien Boulanger - Wordle</title>
+    <title>Portfolio Julien Boulanger - Tensura UHC</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../../images/favicon.ico" type="image/x-icon">
@@ -100,80 +100,130 @@
                 color: #000fff;
             }
 
-        /* Conteneur multimédia (Image de couverture / Vidéo) */
-        .media-container {
-            width: 100%;
-            border-radius: 8px;
-            margin: 20px 0;
-            overflow: hidden;
-            position: relative;
-            cursor: pointer;
-            background-color: #000;
-        }
-
-        .cover-image-wrapper {
-            position: relative;
-            width: 100%;
-        }
-
-        .cover-image {
-            width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 8px;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-        }
-
-        /* Bouton Play superposé */
-        .play-button {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 70px;
-            height: 70px;
-            background-color: rgba(0, 15, 255, 0.8);
-            border-radius: 50%;
+        /* Galerie de photos centrée au milieu (même largeur et hauteur) */
+        .gallery {
             display: flex;
+            flex-wrap: wrap;
             justify-content: center;
-            align-items: center;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            gap: 20px;
+            margin: 24px 0;
         }
 
-            /* Dessin du triangle de lecture en CSS */
-            .play-button::after {
-                content: "";
-                display: block;
-                width: 0;
-                height: 0;
-                border-top: 15px solid transparent;
-                border-bottom: 15px solid transparent;
-                border-left: 25px solid #fff;
-                margin-left: 4px; /* Centrage visuel du triangle */
+        .photo-card {
+            margin: 0;
+            flex: 0 1 calc((100% - 40px) / 3);
+            max-width: calc((100% - 40px) / 3);
+            box-sizing: border-box;
+            background-color: #1b1b1b;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+
+
+        @media (max-width: 768px) {
+
+            .photo-card {
+                flex: 0 1 calc((100% - 20px) / 2);
+                max-width: calc((100% - 20px) / 2);
+            }
+        }
+
+
+
+        @media (max-width: 480px) {
+
+            .photo-card {
+                flex: 0 1 100%;
+                max-width: 100%;
+            }
+        }
+
+
+
+        .photo-card img {
+            width: 100%;
+            max-height: 360px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+            background-color: #000;
+            cursor: zoom-in;
+            transition: transform 0.25s ease;
+        }
+
+
+
+            .photo-card img:hover {
+                transform: scale(1.02);
             }
 
-        /* Effet au survol du conteneur */
-        .media-container:hover .cover-image {
-            opacity: 0.85;
-            transform: scale(1.02);
+
+
+        .photo-card figcaption {
+            padding: 12px 16px;
+            font-size: 0.92em;
+            line-height: 1.45;
+            color: #ddd;
+            border-top: 1px solid #2b2b2b;
+            text-align: center;
         }
 
-        .media-container:hover .play-button {
-            background-color: rgba(255, 0, 0, 0.9);
-            transform: translate(-50%, -50%) scale(1.1);
+        /* Actions / Boutons */
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 24px;
         }
 
-        .project-video {
+        .gitbook-btn {
+            display: inline-block;
+            color: #fff;
+            background-color: #198754;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.95em;
+            transition: background-color 0.2s ease;
+        }
+
+            .gitbook-btn:hover {
+                background-color: #146c43;
+            }
+
+        .jar-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 0.95em;
+            font-family: inherit;
+            border-radius: 5px;
+            border: 1px solid #555;
+            background-color: #3a3a3a;
+            color: #9e9e9e;
+            cursor: not-allowed;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+            .jar-btn:hover {
+                background-color: #444;
+                color: #bdbdbd;
+            }
+
+        .jar-status {
             width: 100%;
-            height: auto;
-            display: none; /* Cachée par défaut, s'affiche au clic */
-            border-radius: 8px;
+            margin: 6px 0 0;
+            font-size: 0.9em;
+            color: #ffcc00;
+            min-height: 1.2em;
         }
 
         .back-link {
             display: inline-block;
-            margin-top: 20px;
             color: #fff;
             background-color: #000fff;
             padding: 10px 20px;
@@ -185,6 +235,123 @@
             .back-link:hover {
                 background-color: #0000cc;
             }
+
+        /* Lightbox (affichage agrandi sans bandes noires + flèches) */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background-color: rgba(0, 0, 0, 0.92);
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            box-sizing: border-box;
+        }
+
+            .lightbox.open {
+                display: flex;
+            }
+
+        .lightbox-content {
+            max-width: 90vw;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+            .lightbox-content img {
+                border: 2px solid #000fff;
+                border-radius: 8px;
+                background-color: transparent;
+                box-sizing: border-box;
+                display: block;
+            }
+
+        .lightbox-caption {
+            color: #eee;
+            font-size: 1em;
+            text-align: center;
+            max-width: 720px;
+            line-height: 1.45;
+        }
+
+        .lightbox-counter {
+            color: #aaa;
+            font-size: 0.88em;
+        }
+
+        .lightbox-close,
+        .lightbox-prev,
+        .lightbox-next {
+            position: fixed;
+            background-color: rgba(34, 34, 34, 0.85);
+            color: #fff;
+            border: 1px solid #555;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+            user-select: none;
+        }
+
+            .lightbox-close:hover,
+            .lightbox-prev:hover,
+            .lightbox-next:hover {
+                background-color: #000fff;
+                border-color: #000fff;
+            }
+
+        .lightbox-close {
+            top: 20px;
+            right: 24px;
+            width: 44px;
+            height: 44px;
+            font-size: 1.5em;
+        }
+
+        .lightbox-prev,
+        .lightbox-next {
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            font-size: 1.6em;
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .lightbox-content img {
+                max-width: 92vw;
+                max-height: 55vh;
+            }
+
+            .lightbox-prev,
+            .lightbox-next {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2em;
+            }
+
+            .lightbox-prev {
+                left: 10px;
+            }
+
+            .lightbox-next {
+                right: 10px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -219,45 +386,178 @@
     </header>
 
     <div class="project-content">
-        <h2>Wordle</h2>
+        <h2>Tensura UHC</h2>
 
         <ul class="project-info">
-            <li><strong>Durée :</strong> 1 semaine</li>
-            <li><strong>Langue :</strong> C++</li>
-            <li><strong>Moteur :</strong> Console</li>
-            <li><strong>Projet :</strong> Gaming Campus</li>
+            <li><strong>Durée :</strong> 4+ années</li>
+            <li><strong>Langue :</strong> Java</li>
+            <li><strong>Moteur :</strong> Aucun (plugin Minecraft)</li>
+            <li><strong>Projet :</strong> Personel</li>
+            <li><strong>Équipe :</strong> Seul (+2 testeurs)</li>
         </ul>
 
-        <!-- Média : Image de couverture avec bouton Play cliquable -->
-        <div class="media-container" id="mediaContainer" onclick="playVideo()">
-            <div class="cover-image-wrapper" id="coverWrapper">
-                <img src="../../images/wordle.png" alt="Aperçu du projet Wordle" class="cover-image" id="coverImage">
-                <div class="play-button"></div>
-            </div>
-            <video controls class="project-video" id="projectVideo">
-                <source src="../../Presentation/WordlePresentation.mp4" type="video/mp4">
-                Votre navigateur ne supporte pas la lecture de vidéos.
-            </video>
+        <!-- Galerie photos + légendes centrées -->
+        <div class="gallery">
+            <figure class="photo-card">
+                <img src="../../images/tensura.png" alt="Logo du projet Tensura UHC">
+                <figcaption>Visuel / logo du projet Tensura UHC.</figcaption>
+            </figure>
+
+            <figure class="photo-card">
+                <img src="../../images/tensura2.png" alt="GUI principal du mode de jeu">
+                <figcaption>GUI principal du mode de jeu.</figcaption>
+            </figure>
+
+            <figure class="photo-card">
+                <img src="../../images/tensura3.png" alt="Exemple de mécaniques et pouvoirs en jeu : Rimuru (Limule)">
+                <figcaption>Exemple de mécaniques et pouvoirs en jeu : Rimuru (Limule).</figcaption>
+            </figure>
         </div>
 
         <h3>Description du projet</h3>
-        <p>Ce Wordle est un projet en solo réalisé lors de mes premières semaines au Gaming Campus. Il a duré 1 semaine et contient dans sa base de données une vingtaine de mots. Conçu pour tourner en mode console, il m'a permis d'appréhender les bases de la logique de programmation et de la manipulation de chaînes de caractères en C++.</p>
+        <p>Tensura UHC est un projet personnel développé en Java sous forme de plugin Minecraft, sur lequel je travaille depuis plus de 4 ans en solo avec l'aide de 2 testeurs.</p>
+        <p>Il adapte l'univers de <em>That Time I Got Reincarnated as a Slime</em> au format Ultra Hardcore.</p>
 
-        <a href="../projets.html" class="back-link">Retour aux projets</a>
+        <div class="actions">
+            <a href="https://diamond-red.gitbook.io/tensura-uhc" target="_blank" rel="noopener noreferrer" class="gitbook-btn">
+                Voir le GitBook du MDJ
+            </a>
+            <button type="button" class="jar-btn" aria-disabled="true" onclick="jarUnavailable()">
+                Télécharger le .jar (bientôt disponible)
+            </button>
+            <a href="../projets.html" class="back-link">Retour aux projets</a>
+            <p id="jarMessage" class="jar-status" role="status" aria-live="polite"></p>
+        </div>
+    </div>
+
+    <!-- Visionneuse agrandie avec flèches -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu agrandi des photos du projet">
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fermer l'aperçu">&times;</button>
+        <button type="button" class="lightbox-prev" id="lightboxPrev" aria-label="Photo précédente">&#8249;</button>
+        <div class="lightbox-content" id="lightboxContent">
+            <img id="lightboxImg" src="" alt="">
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+            <div class="lightbox-counter" id="lightboxCounter"></div>
+        </div>
+        <button type="button" class="lightbox-next" id="lightboxNext" aria-label="Photo suivante">&#8250;</button>
     </div>
 
     <script>
-        function playVideo() {
-        const coverWrapper = document.getElementById('coverWrapper');
-        const projectVideo = document.getElementById('projectVideo');
-
-        // Masquer l'image de couverture et le bouton play, puis afficher la vidéo
-        coverWrapper.style.display = 'none';
-        projectVideo.style.display = 'block';
-
-        // Lancer la lecture automatiquement
-        projectVideo.play();
+        function jarUnavailable() {
+        const message = "Le fichier .jar n'est pas encore disponible : cette version est toujours en cours de finalisation.";
+        const statusEl = document.getElementById("jarMessage");
+        statusEl.textContent = message;
+        alert(message);
         }
+
+        // Gestion de la lightbox sur toutes les photos du projet
+        (function initLightbox() {
+        const cards = Array.from(document.querySelectorAll(".gallery .photo-card"));
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightboxImg");
+        const lightboxCaption = document.getElementById("lightboxCaption");
+        const lightboxCounter = document.getElementById("lightboxCounter");
+        const btnClose = document.getElementById("lightboxClose");
+        const btnPrev = document.getElementById("lightboxPrev");
+        const btnNext = document.getElementById("lightboxNext");
+
+        if (!cards.length || !lightbox) return;
+
+        const items = cards.map((card) => {
+        const img = card.querySelector("img");
+        const caption = card.querySelector("figcaption");
+        return {
+        src: img ? img.getAttribute("src") : "",
+        alt: img ? img.getAttribute("alt") || "" : "",
+        text: caption ? caption.textContent.trim() : ""
+        };
+        });
+
+        let currentIndex = 0;
+
+        function applyResponsiveFit() {
+        const w = lightboxImg.naturalWidth;
+        const h = lightboxImg.naturalHeight;
+        if (!w || !h) return;
+
+        const isMobile = window.innerWidth <= 600;
+        const maxW = isMobile ? window.innerWidth * 0.92 : Math.min(window.innerWidth * 0.82, 960);
+        const maxH = isMobile ? window.innerHeight * 0.55 : Math.min(window.innerHeight * 0.62, 540);
+
+        // Compare le ratio de l'image à celui de la zone disponible :
+        // - Image plus large que le cadre -> Option 2 (largeur fixe, hauteur auto)
+        // - Image plus haute / carrée -> Option 1 (hauteur fixe, largeur auto)
+        if (w / h > maxW / maxH) {
+        lightboxImg.style.width = `${maxW}px`;
+        lightboxImg.style.height = "auto";
+        } else {
+        lightboxImg.style.height = `${maxH}px`;
+        lightboxImg.style.width = "auto";
+        }
+        }
+
+        function renderItem(index) {
+        currentIndex = (index + items.length) % items.length;
+        const item = items[currentIndex];
+        lightboxImg.onload = applyResponsiveFit;
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.alt;
+        lightboxCaption.textContent = item.text;
+        lightboxCounter.textContent = `${currentIndex + 1} / ${items.length}`;
+
+        if (lightboxImg.complete) {
+        applyResponsiveFit();
+        }
+        }
+
+        window.addEventListener("resize", () => {
+        if (lightbox.classList.contains("open")) {
+        applyResponsiveFit();
+        }
+        });
+        function openLightbox(index) {
+        renderItem(index);
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+        }
+
+        function closeLightbox() {
+        lightbox.classList.remove("open");
+        document.body.style.overflow = "";
+        }
+
+        cards.forEach((card, idx) => {
+        const img = card.querySelector("img");
+        if (img) {
+        img.addEventListener("click", () => openLightbox(idx));
+        }
+        });
+
+        btnClose.addEventListener("click", closeLightbox);
+        btnPrev.addEventListener("click", (e) => {
+        e.stopPropagation();
+        renderItem(currentIndex - 1);
+        });
+        btnNext.addEventListener("click", (e) => {
+        e.stopPropagation();
+        renderItem(currentIndex + 1);
+        });
+
+        // Fermer si clic en dehors de l'image et des boutons
+        lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox || e.target === document.getElementById("lightboxContent")) {
+        closeLightbox();
+        }
+        });
+
+        // Navigation clavier
+        document.addEventListener("keydown", (e) => {
+        if (!lightbox.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") renderItem(currentIndex - 1);
+        if (e.key === "ArrowRight") renderItem(currentIndex + 1);
+        });
+        })();
     </script>
 </body>
 </html>
